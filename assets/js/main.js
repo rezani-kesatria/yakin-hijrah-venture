@@ -113,71 +113,25 @@
 
     var hero = document.querySelector(".hero");
 
-    /* Hero entrance. The blocks grow up from the shared baseline, which is
-       what makes the staggered skyline read as deliberate. */
+    /* Hero entrance: headline, then sub, then button. Absolute positions
+       rather than chained "-=" offsets — stated outright so the timing is
+       obvious and cannot drift. (The old cast-row tweens went with the
+       cast row; the marquee below the copy is pure CSS and needs none.) */
     if (hero) {
       gsap.set(hero.querySelectorAll("[data-reveal]"), { opacity: 1 });
 
-      var heroTl = gsap.timeline({ delay: 0.15 })
+      var heroTl = gsap.timeline({ delay: 0.1 })
         .from(".hero__title .t-lead, .hero__title .t-pay", {
-          y: 38, opacity: 0, duration: 1, stagger: 0.1
-        })
-        .from(".hero__sub", { y: 22, opacity: 0, duration: 0.85 }, "-=0.62")
-        .from(".hero__actions", { y: 16, opacity: 0, duration: 0.7 }, "-=0.55")
-        .from(".cast__block", {
-          scaleY: 0,
-          transformOrigin: "bottom center",
-          duration: 1.1,
-          stagger: 0.075
-        }, "-=0.4")
-        // One group photograph now, brought in after the blocks have finished
-        // rising rather than alongside them — no offset, so it starts when the
-        // last pillar lands. Scales from its base so nobody's feet dip below
-        // the shared baseline mid-animation.
-        .from(".cast__group", {
-          opacity: 0,
-          scale: 0.965,
-          y: 14,
-          transformOrigin: "bottom center",
-          duration: 0.85
-        });
-
-      /* Safety net. The inline failsafe stands down once GSAP is in charge, so
-         if the ticker is ever starved — a background tab that never gets
-         focused, rAF throttled — the hero would sit invisible. Jump the
-         timeline to its end rather than leave a blank page. */
-      window.setTimeout(function () {
-        if (heroTl.progress() < 1) heroTl.progress(1);
-      }, 6000);
+          y: 38, opacity: 0, duration: 0.85, stagger: 0.08
+        }, 0)
+        .from(".hero__sub", { y: 22, opacity: 0, duration: 0.7 }, 0.35)
+        .from(".hero__actions", { y: 16, opacity: 0, duration: 0.6 }, 0.55);
     }
 
-    /* Word-by-word masked reveal for anything marked [data-words]. Each word is
-       wrapped so it can rise out of a hidden overflow — the effect SplitText
-       would give, done by hand since only the core plugin is loaded. */
-    gsap.utils.toArray("[data-words]").forEach(function (el) {
-      var words = splitIntoWords(el);
-      if (!words.length) return;
-
-      // CSS keeps the block hidden until now; show the block and animate the
-      // words, so there is no flash of un-split text.
-      gsap.set(el, { opacity: 1 });
-      gsap.set(words, { yPercent: 118 });
-
-      gsap.to(words, {
-        yPercent: 0,
-        duration: 0.95,
-        stagger: 0.035,
-        ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 85%", once: true }
-      });
-    });
-
     /* Everything below the hero reveals on scroll, batched so neighbours
-       cascade together instead of firing one trigger each. Elements handled by
-       the word reveal above are excluded, or they would animate twice. */
+       cascade together instead of firing one trigger each. */
     var rest = revealables.filter(function (el) {
-      if (hero && hero.contains(el)) return false;
-      return !el.hasAttribute("data-words");
+      return !(hero && hero.contains(el));
     });
 
     if (rest.length) {
@@ -343,31 +297,6 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
     }
-  }
-
-  /* Wraps every word in <span class="word"><span class="word__inner">…</span></span>.
-     Real spaces are kept as text nodes between wrappers so the line still wraps
-     naturally and the text stays selectable and readable to screen readers. */
-  function splitIntoWords(el) {
-    var words = el.textContent.replace(/\s+/g, " ").trim().split(" ");
-    if (!words[0]) return [];
-
-    var frag = document.createDocumentFragment();
-
-    words.forEach(function (word, i) {
-      var outer = document.createElement("span");
-      outer.className = "word";
-      var inner = document.createElement("span");
-      inner.className = "word__inner";
-      inner.textContent = word;
-      outer.appendChild(inner);
-      frag.appendChild(outer);
-      if (i < words.length - 1) frag.appendChild(document.createTextNode(" "));
-    });
-
-    el.textContent = "";
-    el.appendChild(frag);
-    return el.querySelectorAll(".word__inner");
   }
 
   /* ---- Tier 2: IntersectionObserver ------------------------------------- */

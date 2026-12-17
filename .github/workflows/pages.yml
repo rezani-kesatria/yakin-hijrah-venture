@@ -32,15 +32,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Confirm every referenced local asset exists
-        # Cheap guard against a broken image or stylesheet reaching the client
-        # preview. Only local paths are checked; CDN and font URLs are skipped.
+        # Cheap guard against a broken image, stylesheet or page link reaching
+        # the client preview. Only local paths are checked; CDN and font URLs
+        # are skipped. Refs in team/*.html are relative to team/, so each ref
+        # is tested against the page's own directory, not the repo root.
+        # href targets ending in .html are checked too — the team profile
+        # pages link each other and the main pages, and a dead profile link
+        # ships just as broken as a dead image.
         run: |
           missing=0
-          for page in *.html; do
-            refs=$(grep -oE '(src|href)="[^"#:]+\.(css|js|png|jpe?g|webp|svg|ico)[^"]*"' "$page" \
+          for page in *.html team/*.html; do
+            dir=$(dirname "$page")
+            refs=$(grep -oE '(src|href)="[^"#:]+\.(css|js|png|jpe?g|webp|svg|ico|html)[^"]*"' "$page" \
                    | sed -E 's/^(src|href)="//; s/"$//; s/\?.*$//')
             for ref in $refs; do
-              if [ ! -f "$ref" ]; then
+              if [ ! -f "$dir/$ref" ]; then
                 echo "::error file=$page::missing asset $ref"
                 missing=$((missing + 1))
               fi

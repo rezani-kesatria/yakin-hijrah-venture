@@ -1,5 +1,5 @@
 /* =========================================================================
-   YAKIN HIJRAH VENTURES — Corporate Profile
+   YAKIN HIJRAH VENTURES Ã¢â‚¬â€ Corporate Profile
    Design language: corporate minimal, strict navy + white monochrome.
    Structural DNA: margin micro-labels, people-forward hero, two-tone
    headlines, pill tags, hairline borders, no shadows.
@@ -8,7 +8,7 @@
 /* ---------- 1. Tokens ---------------------------------------------------- */
 
 :root {
-  /* Navy scale — the only hue in the system */
+  /* Navy scale Ã¢â‚¬â€ the only hue in the system */
   --navy-900: #0B0D26;
   --navy-800: #14163A;   /* brand navy, from the logo */
   --navy-700: #1D2050;
@@ -20,13 +20,17 @@
   --navy-050: #F1F1F6;
 
   /* Surfaces */
-  --paper: #FBFBF9;      /* page canvas — near-white, a hair of warmth */
+  --paper: #FBFBF9;      /* page canvas Ã¢â‚¬â€ near-white, a hair of warmth */
   --white: #FFFFFF;
 
   /* Text */
   --ink: #14163A;
   --ink-muted: #5F638F;
-  --ink-faint: #8B8EB0;
+  /* Darkened from #8B8EB0: the faint tone carries 13px text (list indices,
+     placeholders, the strip note) and needs 4.5:1 on paper, which #8B8EB0
+     missed at ~3.4:1. #656AA0 measures ~4.9:1 and still reads as the
+     lightest step of the ink scale. */
+  --ink-faint: #656AA0;
   --on-dark: #F1F1F6;
   --on-dark-muted: #A8ABC4;
 
@@ -92,7 +96,7 @@ body {
 img,
 svg { display: block; max-width: 100%; }
 
-/* Sans headings need real weight and tighter tracking — the 400/-0.022em that
+/* Sans headings need real weight and tighter tracking Ã¢â‚¬â€ the 400/-0.022em that
    suited a serif reads thin and loose here. */
 h1, h2, h3, h4 {
   margin: 0;
@@ -169,7 +173,7 @@ strong { font-weight: 600; }
   align-items: start;
 }
 
-/* Sized to the reference: ~13px, light tracking, mid-grey — not a tiny
+/* Sized to the reference: ~13px, light tracking, mid-grey Ã¢â‚¬â€ not a tiny
    wide-tracked micro-label. */
 .label {
   font-family: var(--sans);
@@ -205,10 +209,13 @@ strong { font-weight: 600; }
 
 .section--dark .lede { color: var(--on-dark-muted); }
 
-/* Two-tone headline: leading clause recedes, the point lands. */
-.muted-clause { color: var(--ink-faint); }
+/* Two-tone headline: the setup clause recedes, the payoff lands in ink.
+   The receding tone is --ink-muted (5.5:1), not --ink-faint: the clause is
+   still a full sentence of the argument, and at display size #8B8EB0 read
+   as disabled text rather than as a deliberate second voice. */
+.muted-clause { color: var(--ink-muted); }
 /* navy-300 rather than navy-400 on dark: the clause needs to read as softer,
-   not as barely legible — navy-400 on navy-800 is only about 2.5:1. */
+   not as barely legible Ã¢â‚¬â€ navy-400 on navy-800 is only about 2.5:1. */
 .section--dark .muted-clause { color: var(--navy-300); }
 
 .rule {
@@ -229,7 +236,12 @@ strong { font-weight: 600; }
   font-weight: 500;
   letter-spacing: 0.01em;
   padding: 0.85em 1.5em;
-  border-radius: 100px;
+  /* One button shape across the system. The old mix — pills mid-page, an 8px
+     rect in the header and a 10px rect in the hero — put three radii on one
+     page while every card, image and field is square. 8px matches the site's
+     rectilinear geometry; .pill chips stay round because tags are a different
+     object class, not buttons. */
+  border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
@@ -269,7 +281,7 @@ strong { font-weight: 600; }
   padding: 1.05em 2.1em;
 }
 
-/* Soft tinted rectangle — the reference's header button treatment. */
+/* Soft tinted rectangle Ã¢â‚¬â€ the reference's header button treatment. */
 .btn--soft {
   background: var(--navy-050);
   color: var(--navy-800);
@@ -409,7 +421,7 @@ strong { font-weight: 600; }
   font-weight: 450;
   color: var(--ink-muted);
   padding: 0.55rem 0.9rem;
-  border-radius: 100px;
+  border-radius: 8px;
   transition: color 0.3s var(--ease);
 }
 .nav a:hover { color: var(--ink); }
@@ -427,7 +439,7 @@ strong { font-weight: 600; }
 
 .header__cta { flex-shrink: 0; }
 
-/* The in-nav CTA exists for the mobile drawer only — the header carries
+/* The in-nav CTA exists for the mobile drawer only Ã¢â‚¬â€ the header carries
    its own at desktop, and showing both duplicates the button. */
 .nav > .btn { display: none; }
 
@@ -437,7 +449,7 @@ strong { font-weight: 600; }
   height: 2.75rem;
   border: 1px solid var(--rule);
   background: transparent;
-  border-radius: 100px;
+  border-radius: 8px;
   cursor: pointer;
   padding: 0;
   align-items: center;
@@ -515,14 +527,16 @@ strong { font-weight: 600; }
 }
 
 /* ---------- 7. Hero ------------------------------------------------------ */
-/* Geometry taken from the reference: centred stack (headline / sub / button)
-   above a row of six bottom-aligned colour blocks with staggered tops, each
-   carrying a cut-out figure that overflows its block horizontally. */
+/* Home hero: centred stack (headline / sub / button). The original cast row
+   (six staggered blocks + cut-out group photo) was replaced by the full-bleed
+   photo marquee Ã¢â‚¬â€ its styles live in section 20 below. */
 
 .hero {
   /* The hero had no background of its own and fell through to the body --paper.
-     White here, matching the About block that follows it. */
+      White here, matching the About block that follows it. */
   background: var(--white);
+  /* Centred stack per client direction: headline, sub and button all centre
+     on the column. */
   text-align: center;
   padding-top: clamp(2.25rem, 4.6vw, 4.25rem);
   /* Whitespace below the cast so the figures don't run flush into whatever
@@ -539,15 +553,16 @@ strong { font-weight: 600; }
   line-height: 1.09;
   letter-spacing: -0.032em;
   margin: 0 auto;
-  max-width: 20ch;
+  max-width: 22ch;
   text-wrap: balance;
 }
 
-/* Two-tone: the setup line recedes in grey, the payoff lands in navy. */
+/* Two-tone: the setup line recedes in the same muted ink the muted-clause
+   device uses everywhere else, the payoff lands in navy. */
 .hero__title .t-lead {
   display: block;
   font-weight: 600;
-  color: var(--navy-300);
+  color: var(--ink-muted);
 }
 
 .hero__title .t-pay {
@@ -572,85 +587,18 @@ strong { font-weight: 600; }
   margin-top: clamp(1.1rem, 2.2vw, 2rem);
 }
 
-/* Squared-off rather than the pill used elsewhere, matching the reference. */
+/* Squared-off to match the unified button radius. */
 .btn--hero {
   background: var(--navy-800);
   color: var(--paper);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 1.05em 1.85em;
   font-size: 0.9375rem;
   font-weight: 600;
 }
 .btn--hero:hover { background: var(--navy-700); }
 
-/* ---- The cast row ---- */
-
-.hero__cast {
-  position: relative;
-  /* Clearance for the figures overhanging the top of the block row — at the
-     old 2.5rem they collided with the hero button. */
-  margin-top: clamp(3.25rem, 9vw, 9rem);
-  /* The reference row spans ~86% of the page, leaving side margin for the
-     figures to overhang into. Full width would push them off-screen. */
-  width: 86%;
-  margin-inline: auto;
-  /* Locked to the reference's row proportion (1244 x 465). Deriving height
-     from the row's own width — not the viewport — keeps block aspect correct
-     once the container hits its max-width. */
-  aspect-ratio: 1244 / 585;
-  min-height: 210px;
-}
-
-/* The staggered blocks, now purely a backdrop behind the photograph. */
-.cast__blocks {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(5px, 1.1vw, 16px);
-  align-items: end;
-  z-index: 0;
-}
-
-.cast__block {
-  height: var(--h, 100%);
-  background: var(--block, var(--navy-800));
-}
-
-/* One cut-out group shot in front. Sized from the row HEIGHT, not its width:
-   the photo is 2.20 wide-to-tall against the row box at 2.67, so driving it off
-   width made it overflow upward and cover the button. Bottom-aligned so the
-   people stand on the same baseline as the blocks. */
-.cast__group {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  height: 112%;
-  width: auto;
-  max-width: none;
-  pointer-events: none;
-}
-
-/* Fewer blocks on smaller screens, with the row aspect re-stated each time so
-   individual blocks keep the same shape rather than squashing. */
-@media (max-width: 900px) {
-  .hero__cast { aspect-ratio: 1.74; }
-  .cast__blocks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cast__block:nth-child(n + 5) { display: none; }
-  /* The photo is one image and cannot drop people, so it scales instead. */
-  .cast__group { height: 112%; }
-}
-
-@media (max-width: 560px) {
-  .hero__cast { aspect-ratio: 1.33; }
-  .cast__blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cast__block:nth-child(n + 4) { display: none; }
-  .cast__group { height: 104%; }
-}
-
-/* Inner-page hero — smaller, with the label device */
+/* Inner-page hero Ã¢â‚¬â€ smaller, with the label device */
 .page-hero {
   padding-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -660,7 +608,7 @@ strong { font-weight: 600; }
    column beside it sat empty. `text-wrap: balance` (set globally on h1-h4) is
    what keeps the last line from stranding a single word. */
 /* Display scale. The inner-page hero used to be a label, a heading and a lede
-   on empty white — the heading now carries the page and the fact rule below
+   on empty white Ã¢â‚¬â€ the heading now carries the page and the fact rule below
    occupies the space that was reading as unfinished. */
 .page-hero__title {
   font-size: clamp(2.5rem, 1.1rem + 5.4vw, 5rem);
@@ -683,7 +631,7 @@ strong { font-weight: 600; }
 .about {
   position: relative;
   overflow-x: clip;
-  /* Tight to the marquee below — the two belong to the same introduction, and
+  /* Tight to the marquee below Ã¢â‚¬â€ the two belong to the same introduction, and
      a full section gap between them read as two unrelated blocks. */
   padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
@@ -729,7 +677,7 @@ strong { font-weight: 600; }
   .about__top { grid-template-columns: minmax(0, 1fr); }
   /* Portrait above the copy once stacked, and capped so it doesn't dominate.
      The stretch/height:100% pairing only makes sense while the two sit side by
-     side — in a single column it has no row to stretch into. */
+     side Ã¢â‚¬â€ in a single column it has no row to stretch into. */
   .about__figure {
     grid-row: 1;
     align-self: auto;
@@ -752,7 +700,7 @@ strong { font-weight: 600; }
   margin-bottom: clamp(1rem, 1.6vw, 1.4rem);
 }
 
-/* Notably heavier than body copy — the reference sets this paragraph in
+/* Notably heavier than body copy Ã¢â‚¬â€ the reference sets this paragraph in
    semibold, which is what gives the block its weight. */
 .about__text {
   font-weight: 600;
@@ -860,7 +808,7 @@ strong { font-weight: 600; }
   line-height: 1.4;
 }
 
-/* The credential is the point — it carries more weight than the job title. */
+/* The credential is the point Ã¢â‚¬â€ it carries more weight than the job title. */
 .portrait__prior {
   display: block;
   font-size: 0.8125rem;
@@ -876,11 +824,11 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 /* ---------- 9a. Institution strip ---------------------------------------- */
 /* The reference's logo wall: a single row spanning the full page width and cut
    off at both edges, so it reads as a continuous strip. Wordmarks rather than
-   real brand logos — these are former employers, and reproducing bank logos
+   real brand logos Ã¢â‚¬â€ these are former employers, and reproducing bank logos
    would imply an endorsement that doesn't exist. */
 
 .marks {
-  /* Tight to the stats above — same introduction, not a separate block. */
+  /* Tight to the stats above Ã¢â‚¬â€ same introduction, not a separate block. */
   padding-top: clamp(1rem, 2vw, 1.75rem);
   padding-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
   /* The track is deliberately wider than the viewport. */
@@ -906,7 +854,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 }
 
 /* No gap here on purpose. Each set carries its own trailing gap instead, so the
-   four sets are exactly identical in width — that is what makes translating by
+   four sets are exactly identical in width Ã¢â‚¬â€ that is what makes translating by
    -25% land on a seamless repeat. A gap on the track would make the halves
    unequal and the loop would visibly jump. */
 .marks__track {
@@ -944,7 +892,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 .chapter { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 
 /* Three columns on one row: copy, image, list. Placement is explicit so the
-   arrangement can be rebuilt at narrower widths without reordering the DOM —
+   arrangement can be rebuilt at narrower widths without reordering the DOM Ã¢â‚¬â€
    and with copy first, DOM order now matches visual order. */
 .chapter__grid {
   display: grid;
@@ -957,10 +905,27 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 .chapter__media { grid-column: 2; grid-row: 1; }
 .chapter__list  { grid-column: 3; grid-row: 1; }
 
+/* Takaful chapter holds two numbered lists (Family / General), so they live in
+   one stack cell that owns the third column; a bare list still owns it alone. */
+.chapter__stack { grid-column: 3; grid-row: 1; }
+
+/* Category heading inside a chapter list Ã¢â‚¬â€ client-requested segregation of the
+   takaful offering into Family (people) and General (business & assets). */
+.chapter__group {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+}
+.chapter__group span { color: var(--ink-faint); font-weight: 500; }
+.chapter__stack .chapter__list + .chapter__group { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+
 /* Deliberately NOT sticky. In the two-column arrangement the list was far
    taller than the copy, so pinning gave real travel. With three columns the
-   image (508px) is nearly as tall as the list — 300px of travel on the
-   six-item chapter and almost none on the four-item one — so pinning would
+   image (508px) is nearly as tall as the list Ã¢â‚¬â€ 300px of travel on the
+   six-item chapter and almost none on the four-item one Ã¢â‚¬â€ so pinning would
    barely engage and would behave differently between the two. Top-aligned
    columns are honest about the geometry. */
 
@@ -974,6 +939,14 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
   line-height: 1.65;
   color: var(--ink-muted);
   max-width: 34ch;
+}
+
+/* Client ask: the "01 Ã¢â‚¬â€ Training & Development" pillar label reads bigger and
+   brighter than the standard micro-label. Ink (not grey) for the contrast. */
+.chapter__aside .label {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* Fills as you scroll the chapter, so the list has a sense of position. */
@@ -994,14 +967,14 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
   transform-origin: left center;
 }
 
-/* Its own column rather than inside the aside — nesting it there would push the
+/* Its own column rather than inside the aside Ã¢â‚¬â€ nesting it there would push the
    sticky element past viewport height, and a sticky box taller than the
    viewport cannot pin. Portrait crop suits a narrow column. */
 /* `relative` is required: the img and the two overlay pseudo-elements are
    absolutely positioned, and without a positioned ancestor here they resolve
    against a distant one and blow out to full-page size. */
 /* Taller than the previous 4:5. Both chapters share this ratio and the same
-   grid track, so the two images render at identical heights — they carry the
+   grid track, so the two images render at identical heights Ã¢â‚¬â€ they carry the
    same kind of content and shouldn't differ in weight. */
 .chapter__media {
   position: relative;
@@ -1070,14 +1043,16 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
   .chapter__aside { grid-column: 1; grid-row: 1; }
   .chapter__media { grid-column: 2; grid-row: 1; }
   .chapter__list  { grid-column: 1 / -1; grid-row: 2; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .chapter__stack { grid-column: 1 / -1; grid-row: 2; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 }
 
 @media (max-width: 760px) {
   .chapter__grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 2.25rem); }
   .chapter__aside { grid-column: 1; grid-row: 1; }
-  /* Landscape once stacked — a 5:8 portrait would eat the whole screen. */
+  /* Landscape once stacked Ã¢â‚¬â€ a 5:8 portrait would eat the whole screen. */
   .chapter__media { grid-column: 1; grid-row: 2; aspect-ratio: 3 / 2; }
   .chapter__list  { grid-column: 1; grid-row: 3; margin-top: 0; }
+  .chapter__stack { grid-column: 1; grid-row: 3; margin-top: 0; }
   .chapter__progress { max-width: none; }
 }
 
@@ -1087,7 +1062,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 
 /* ---------- 9c. Figures (inner pages) ------------------------------------ */
 
-/* The inner pages were written as pure prose — no photography at all. This is
+/* The inner pages were written as pure prose Ã¢â‚¬â€ no photography at all. This is
    the single media primitive they share: --ar carries the crop, so a wide
    banner and a squarer inset are the same class at a different ratio rather
    than a new modifier each time. */
@@ -1113,7 +1088,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 }
 
 /* Text and media side by side. Placed explicitly rather than by source order so
-   the media can lead visually while the markup stays text-first — that keeps
+   the media can lead visually while the markup stays text-first Ã¢â‚¬â€ that keeps
    the reading order sane for screen readers and with styles off. */
 .split {
   display: grid;
@@ -1126,7 +1101,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 .split > :last-child { grid-column: 2; grid-row: 1; }
 
 /* Media column runs the full height of the row instead of holding a fixed
-   ratio. Without this, whichever column is shorter leaves a visible gap — the
+   ratio. Without this, whichever column is shorter leaves a visible gap Ã¢â‚¬â€ the
    image kept its 4:3 while the copy beside it ended earlier. */
 .split--fill { align-items: stretch; }
 
@@ -1150,7 +1125,7 @@ a.portrait:hover .portrait__img { transform: scale(1.035); }
 .split--flip > :last-child { grid-column: 1; }
 
 @media (max-width: 860px) {
-  /* minmax(0,1fr), never a bare 1fr — that resolves to minmax(auto,1fr) and
+  /* minmax(0,1fr), never a bare 1fr Ã¢â‚¬â€ that resolves to minmax(auto,1fr) and
      lets a wide child stretch the track past the container. */
   .split { grid-template-columns: minmax(0, 1fr); }
   .split > :first-child,
@@ -1206,14 +1181,14 @@ a.card:hover { transform: translateY(-3px); }
 /* ---- Solid navy card family ---------------------------------------------- */
 
 /* Tile grid: solid navy panels carrying one short phrase each. Tight gap so they
-   read as one block rather than separate cards — the shade variation does the
+   read as one block rather than separate cards Ã¢â‚¬â€ the shade variation does the
    separating, the way the hero cast blocks do. */
 .tile-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.375rem;
 }
 
-/* Tile — label only, bottom-aligned. */
+/* Tile Ã¢â‚¬â€ label only, bottom-aligned. */
 .card--tile {
   background: var(--tile, var(--navy-800));
   border: 0;
@@ -1235,7 +1210,7 @@ a.card:hover { transform: translateY(-3px); }
   margin: 0;
 }
 
-/* Solid — same filled panel, but carries a description, so text is top-aligned
+/* Solid Ã¢â‚¬â€ same filled panel, but carries a description, so text is top-aligned
    and the body sits a shade lighter for contrast. */
 .card--solid {
   background: var(--tile, var(--navy-800));
@@ -1254,6 +1229,22 @@ a.card:hover { transform: translateY(-3px); }
 
 .card--solid .card__body { color: var(--navy-200); }
 
+/* HRD Corp Claimable badge on programme cards Ã¢â‚¬â€ client ask. Outline pill so it
+   reads as a stamp, not a second title. --on-dark on the lightest tile
+   (navy-600) computes to ~10.6:1. */
+.card__tag {
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+  border: 1px solid var(--rule-dark);
+  border-radius: 100px;
+  padding: 0.45em 0.95em;
+  align-self: flex-start;
+  margin: 0;
+}
+
 .card--solid .card__icon {
   width: 1.75rem;
   height: 1.75rem;
@@ -1269,7 +1260,7 @@ a.card:hover { transform: translateY(-3px); }
 .card--solid:hover .card__icon { color: var(--white); }
 
 @media (max-width: 640px) {
-  /* Stay two-up — short labels in a single column just lengthen the page. */
+  /* Stay two-up Ã¢â‚¬â€ short labels in a single column just lengthen the page. */
   .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card--tile { min-height: 7rem; }
 }
@@ -1299,18 +1290,7 @@ a.card:hover { transform: translateY(-3px); }
 
 .card--flush { background: transparent; border: 0; padding: 0; }
 
-/* Numbered card — for programme and value lists */
-.card--num { position: relative; padding-top: clamp(1.6rem, 2.6vw, 2.1rem); }
-
-.card__num {
-  font-family: var(--display);
-  font-size: 0.875rem;
-  color: var(--ink-faint);
-  letter-spacing: 0.02em;
-  margin-bottom: 0.35rem;
-}
-
-/* Bordered list — hairlines instead of boxes, quieter than cards */
+/* Bordered list Ã¢â‚¬â€ hairlines instead of boxes, quieter than cards */
 .rows { border-top: 1px solid var(--rule); }
 
 .row {
@@ -1437,7 +1417,7 @@ a.card:hover { transform: translateY(-3px); }
 
 /* ---------- 10b2. Trainers (horizontal scroll) ---------------------------- */
 /* The pin is CSS sticky, not ScrollTrigger's `pin`. ScrollTrigger pins with
-   position:fixed, which an overflow value on <body> is well known to break —
+   position:fixed, which an overflow value on <body> is well known to break Ã¢â‚¬â€
    and this page sets overflow-x on body. Sticky is already proven here, so GSAP
    only drives the horizontal translate. */
 
@@ -1463,7 +1443,7 @@ a.card:hover { transform: translateY(-3px); }
 }
 
 /* Lede left, "See full profiles" right, both sitting on the same baseline. Side
-   by side rather than stacked so the header block stays short — under the pin
+   by side rather than stacked so the header block stays short Ã¢â‚¬â€ under the pin
    there is only one screen to share with the cards. Wraps on narrow widths. */
 .trainers__intro {
   display: flex;
@@ -1478,7 +1458,7 @@ a.card:hover { transform: translateY(-3px); }
 .trainers__intro .btn { flex: 0 0 auto; }
 
 /* Idle, the track takes the same box as .wrap so the card edges line up with
-   the heading above them. (The track is not inside .wrap — it can't be, since
+   the heading above them. (The track is not inside .wrap Ã¢â‚¬â€ it can't be, since
    the engaged state has to run full-bleed past the viewport edge.) */
 .trainers__track {
   display: flex;
@@ -1488,16 +1468,33 @@ a.card:hover { transform: translateY(-3px); }
   margin-inline: auto;
   padding-inline: var(--gutter);
   /* Native horizontal scroll is the fallback when GSAP is absent or the
-     visitor prefers reduced motion — the cards stay reachable either way. */
+     visitor prefers reduced motion Ã¢â‚¬â€ the cards stay reachable either way. */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  /* The snapport is the scrollport minus scroll-padding, NOT minus padding — so
+  /* The snapport is the scrollport minus scroll-padding, NOT minus padding Ã¢â‚¬â€ so
      without this the first card snaps to x:0 and the gutter vanishes on
      phones, leaving the card flush against the screen edge. */
   scroll-padding-inline: var(--gutter);
   scrollbar-width: none;
 }
 .trainers__track::-webkit-scrollbar { display: none; }
+
+/* The deck starts at the heading's column, not at the page gutter: the intro
+   sits in .labelled's content column (label col + gap), and the first card
+   hanging left of that read as two unrelated blocks. Above 860px only —
+   below it .labelled collapses to one column and the gutter IS the text
+   edge. max((100vw - --maxw)/2, 0) reproduces .wrap's centering offset, so
+   the card edge tracks the heading at every viewport width, wide or narrow.
+   The extra left padding is included in scrollWidth, so the GSAP travel math
+   absorbs it unchanged; the right side keeps the plain gutter, so the last
+   card still lands on the wrap's right edge. */
+@media (min-width: 861px) {
+  .trainers__track {
+    --trainers-start: calc(max((100vw - var(--maxw)) / 2, 0px) + var(--gutter) + 8.5rem + clamp(1.75rem, 5vw, 5rem));
+    padding-left: var(--trainers-start);
+    scroll-padding-left: var(--trainers-start);
+  }
+}
 
 /* Once GSAP owns the translate, the native scroller must be released and the
    track allowed to run past the viewport. */
@@ -1507,7 +1504,7 @@ a.card:hover { transform: translateY(-3px); }
   scroll-snap-type: none;
 }
 
-/* Cards divide the row when they fit — no max-width, so three of them fill the
+/* Cards divide the row when they fit Ã¢â‚¬â€ no max-width, so three of them fill the
    measure exactly and align with the heading. min-width is what forces an
    overflow (and so the native scroller) once the viewport is too narrow.
    measure() in main.js applies .is-scrolling *before* reading scrollWidth, so
@@ -1566,7 +1563,7 @@ a.card:hover { transform: translateY(-3px); }
   margin: 0;
 }
 
-/* Phones never pin — a 100vh frame eats the whole screen, so measure() in
+/* Phones never pin Ã¢â‚¬â€ a 100vh frame eats the whole screen, so measure() in
    main.js refuses to engage at this same 760px breakpoint and the deck stays a
    native swipe scroller. Deliberately no `position: static` override here: an
    override would fight the JS instead of agreeing with it, leaving the section
@@ -1595,11 +1592,11 @@ a.card:hover { transform: translateY(-3px); }
 }
 
 /* inline-block so each name stays whole (never breaking mid-industry) and can
-   still be transformed — transforms don't apply to plain inline boxes. */
+   still be transformed Ã¢â‚¬â€ transforms don't apply to plain inline boxes. */
 .inds__item { display: inline-block; }
 
 .inds__item:not(:last-child)::after {
-  content: "·";
+  content: "Ã‚Â·";
   color: var(--navy-200);
   font-weight: 400;
   letter-spacing: 0;
@@ -1636,6 +1633,25 @@ a.card:hover { transform: translateY(-3px); }
   max-width: 24ch;
 }
 
+/* Client ask: the 75+ stat gets emphasis Ã¢â‚¬â€ bigger figure, different colour.
+   Palette is navy/white/grey only, so "different" = white on a navy tile
+   (17.5:1 figure, 7.8:1 label on navy-800). Alternatives offered to client. */
+.proof__cell--lead {
+  background: var(--navy-800);
+  color: var(--white);
+  padding: clamp(1.25rem, 2.4vw, 1.9rem);
+}
+
+.proof__cell--lead .proof__fig {
+  font-size: clamp(2.75rem, 2rem + 2.6vw, 4.5rem);
+  color: var(--white);
+}
+
+.proof__cell--lead .proof__label {
+  color: var(--on-dark-muted);
+  max-width: 26ch;
+}
+
 /* ---------- 12. Partner wall --------------------------------------------- */
 
 .partners {
@@ -1664,7 +1680,7 @@ a.card:hover { transform: translateY(-3px); }
   overflow: hidden;
 }
 
-/* Faint concentric arcs — the only ornament in the system, keyed to the
+/* Faint concentric arcs Ã¢â‚¬â€ the only ornament in the system, keyed to the
    circular logo mark. */
 .band::before {
   content: "";
@@ -1687,7 +1703,7 @@ a.card:hover { transform: translateY(-3px); }
 .band .wrap { position: relative; z-index: 1; }
 
 /* The margin label had never been given a colour on dark bands, so it fell back
-   to --ink-muted (#5F638F) — barely legible on navy, and worse on the lighter
+   to --ink-muted (#5F638F) Ã¢â‚¬â€ barely legible on navy, and worse on the lighter
    navy below. Affects the band on every page. */
 .band .label { color: var(--navy-200); }
 
@@ -1697,7 +1713,7 @@ a.card:hover { transform: translateY(-3px); }
 }
 
 /* Lighter, bluer navy band. Two jobs: a second dark block on a page that
-   already owns navy-800, and — the reason it exists on Training — the last
+   already owns navy-800, and Ã¢â‚¬â€ the reason it exists on Training Ã¢â‚¬â€ the last
    section before the navy-900 footer, where navy-800 sits too close in tone and
    the two merge into one long dark region. */
 .band--lift { background: var(--navy-600); }
@@ -1714,7 +1730,7 @@ a.card:hover { transform: translateY(-3px); }
 
 .band--lift .lede { color: var(--navy-100); }
 /* The base .pill is a white chip, and this rule used to recolour only the text
-   — navy-100 on white, 1.26:1, effectively invisible. On this band the chip
+   Ã¢â‚¬â€ navy-100 on white, 1.26:1, effectively invisible. On this band the chip
    stays white and the label goes dark instead. */
 .band--lift .pill {
   background: var(--white);
@@ -1898,7 +1914,7 @@ a.card:hover { transform: translateY(-3px); }
 .footer a:hover { color: var(--white); }
 
 /* ---- Closing CTA, folded into the footer -------------------------------- */
-/* The reference has no separate CTA band — it closes on one dark block — and
+/* The reference has no separate CTA band Ã¢â‚¬â€ it closes on one dark block Ã¢â‚¬â€ and
    ours was the palest surface on the site (navy-050) sitting directly above the
    darkest, with 280px of the 422px band empty. Moving the ask into the footer
    makes the page end on a single dark movement and lets the headline run at
@@ -1917,7 +1933,7 @@ a.card:hover { transform: translateY(-3px); }
   border-bottom: 1px solid var(--rule-dark);
 }
 
-/* Larger than a section h2 — this is the last thing said, and it now has a
+/* Larger than a section h2 Ã¢â‚¬â€ this is the last thing said, and it now has a
    full-bleed dark field to carry it. */
 .footer__cta-title {
   font-size: clamp(2rem, 1.05rem + 3.3vw, 3.5rem);
@@ -1943,7 +1959,7 @@ a.card:hover { transform: translateY(-3px); }
 
 /* `.footer a` sets a muted link colour and outranks the button colour rules on
    specificity (0,1,1 vs 0,1,0). Unchecked, that painted the CTA label #A8ABC4
-   on a near-white pill — 2.18:1, well under AA — and the hover rule turned it
+   on a near-white pill Ã¢â‚¬â€ 2.18:1, well under AA Ã¢â‚¬â€ and the hover rule turned it
    white on white. Buttons keep their own palette inside the footer. */
 .footer .btn--light,
 .footer .btn--light:hover { color: var(--navy-800); }
@@ -1992,7 +2008,7 @@ a.card:hover { transform: translateY(-3px); }
 /* ---------- 18. Motion --------------------------------------------------- */
 
 /* Reveals are opt-in via the .js class set by an inline script in <head>.
-   Without JS — or if the observer never fires — content stays visible
+   Without JS Ã¢â‚¬â€ or if the observer never fires Ã¢â‚¬â€ content stays visible
    rather than being hidden forever. */
 .js [data-reveal] {
   opacity: 0;
@@ -2044,3 +2060,166 @@ a.card:hover { transform: translateY(-3px); }
 
 .mt-0 { margin-top: 0; }
 .center { text-align: center; }
+
+/* ---------- 20. Hero marquee --------------------------------------------- */
+/* Full-bleed photo strip below the home hero copy, drifting right-to-left.
+   Two identical image sets sit side by side in a max-content track; the
+   animation translates the track by exactly -50% (one whole set) per loop,
+   so the seam is invisible Ã¢â‚¬â€ the same device as the institution strip
+   (section 9a). Pure CSS: works with JS disabled, and pauses under
+   prefers-reduced-motion. The strip is decorative and aria-hidden in markup;
+   the copy above stays on the white canvas with the standard navy tokens,
+   so contrast is carried by the page, not the photos. */
+
+.hero--marquee {
+  /* The strip is the section's own closing visual; only a short breather
+     between the button and the band, and none below it (About follows on
+     the same white). */
+  padding-bottom: 0;
+}
+
+.hero--marquee {
+  /* First screen = header + centred copy + the marquee strip. The copy block
+     centres vertically in the space the strip leaves, so the headline sits at
+     eye height instead of hanging from the top edge with dead space below. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4.75rem); /* fallback: header min-height */
+  min-height: calc(100svh - 4.75rem);
+}
+
+.hero--marquee .wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* Breather so the button never kisses the strip when copy runs tall. */
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__marquee {
+  /* Full bleed: the strip escapes the .wrap and runs edge to edge, clipped
+     at the section so the moving track can never cause page scroll. Sized to
+     leave the copy zone room to centre within the first screen. */
+  flex: 0 0 auto;
+  margin-top: 0;
+  height: clamp(15rem, 36vh, 26rem);
+  overflow: clip;
+  /* Soft fade at both edges: photos now leave the frame mid-subject instead
+     of stopping with a hard vertical cut at the viewport edge. Static on the
+     container, so it never fights the track's transform. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee__track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  animation: marquee-drift 110s linear infinite;
+  /* No will-change here: the running animation promotes the layer itself,
+     and a pinned ~10,000px-wide raster (60MB+ at DPR2) is not worth paying
+     for the page's whole lifetime — especially under reduced motion, where
+     nothing animates at all. */
+}
+
+/* Each image fills the strip height and keeps its 16:9 ratio, so every set
+   has identical width and the -50% translation lands exactly one set along. */
+.marquee__set {
+  display: flex;
+  height: 100%;
+  flex: none;
+}
+
+.marquee__set img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  flex: none;
+  object-fit: cover;
+}
+
+@keyframes marquee-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}
+
+@media (max-width: 560px) {
+  /* Shorter band on phones so the copy above stays the first-screen focus. */
+  .hero__marquee { height: clamp(12rem, 34vh, 17rem); }
+}
+
+/* ---------- 21. Person pages --------------------------------------------- */
+/* Detail pages under team/. Built from existing devices (profile, proof,
+   rows, pills, labelled) â€” only three additions: the breadcrumb link that
+   sits inside a page-hero label, the pull quote, and proof spacing after a
+   profile article on white. */
+
+.crumb {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.crumb:hover { color: var(--ink); }
+.section--dark .crumb:hover { color: var(--navy-200); }
+
+.person-quote { margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; }
+.person-quote p {
+  font-family: var(--display);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--navy-800);
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.person-proof { margin-top: clamp(3rem, 6vw, 5rem); }
+
+/* Client request (16 Dec): on the person pages, real photographs render in
+   full colour — no duotone filter, no navy overlay. The treatment stays on
+   abstract placeholder portraits and the card grids; only this modifier
+   opts a portrait out. */
+.portrait--photo .portrait__img { filter: none; }
+.portrait--photo::after { display: none; }
+
+/* Linked cards (index trainer deck + team page trainer grid). A linked card
+   is a link: the photo answers the pointer with a slight zoom, and the name
+   carries a small category badge above it. */
+
+a.tcard { display: block; color: inherit; }
+
+.tcard__img {
+  transition: transform 0.9s var(--ease-out);
+}
+
+a.tcard:hover .tcard__img,
+a.tcard:focus-visible .tcard__img {
+  transform: scale(1.03);
+}
+
+.tcard__badge {
+  display: inline-block;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-200);
+  margin: 0 0 0.45rem;
+}
+
+/* Team page: the trainers sit in a plain responsive grid of the same cards.
+   Deliberately NOT .trainers — that class carries the index deck's pin and
+   slide machinery, which a static page must not inherit. auto-fit so the row
+   re-flows as trainers are added or removed without touching CSS again. */
+.team-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(60vw, 16rem), 1fr));
+  gap: clamp(0.85rem, 1.6vw, 1.5rem);
+}

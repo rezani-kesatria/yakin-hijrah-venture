@@ -6,6 +6,7 @@
 
 # Founder's strategy notes — target markets, partner names, positioning
 Jafni.txt
+Notepad Meeting with Jafni.txt
 
 # The client's own source document
 *.pdf
@@ -13,12 +14,22 @@ Jafni.txt
 # Internal status reporting and build notes
 PROGRESS-*.md
 README.md
+HANDOFF.md
+
+# Agent tooling — internal, not part of the published site
+AGENTS.md
+docs/
 
 # Working copy decks and image briefs
 content/
 
 # Local dev tooling (preview server, editor config)
 .claude/
+
+# Divi 5 port kit (internal tooling; the generated JSON + child theme ship to
+# WordPress, not to the Pages build)
+.kilo/
+divi-port/
 
 # Junk
 node_modules/
