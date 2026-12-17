@@ -2223,3 +2223,35 @@ a.tcard:focus-visible .tcard__img {
   grid-template-columns: repeat(auto-fit, minmax(min(60vw, 16rem), 1fr));
   gap: clamp(0.85rem, 1.6vw, 1.5rem);
 }
+
+/* ---------- 14. Flagship programme cards ---------------------------------- */
+/* The four named SME programmes, listed on the homepage and the training page
+   as linked light cards; each opens its own detail page (training/*.html).
+   Same .card family as everywhere else. The solid-card tag pill is tuned for
+   navy tiles, so a light card carries a micro meta line instead, and a
+   bottom-pinned "Programme details" line as the affordance. */
+
+a.pcard { color: inherit; }
+
+.pcard__meta {
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.pcard__go {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+a.pcard:hover .pcard__go,
+a.pcard:focus-visible .pcard__go {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

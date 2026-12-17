@@ -37,6 +37,9 @@ node_modules/
 Thumbs.db
 .DS_Store
 
+# Headless-browser profiles from local page checks
+.taste-skill/
+
 # Unused spares — kept locally, not published
 assets/img/scene/takaful.svg
 assets/img/scene/training.svg
