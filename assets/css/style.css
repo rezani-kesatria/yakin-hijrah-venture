@@ -437,6 +437,83 @@ strong { font-weight: 600; }
   background: var(--navy-800);
 }
 
+/* ---------- Dropdown submenus (Training, Team) ---------------------------- */
+/* Desktop: open on hover or keyboard focus-within, no JS. The drawer
+   (<=1020px) swaps to an accordion driven by .nav-sub-toggle, see the
+   media block below and main.js. */
+
+.nav-sub { position: relative; }
+
+.nav-sub-row { display: flex; align-items: center; }
+
+.nav-sub-row > a .chev {
+  display: inline-block;
+  width: 0.6rem;
+  height: auto;
+  margin-left: 0.3rem;
+  opacity: 0.55;
+  vertical-align: middle;
+  transition: transform 0.3s var(--ease);
+}
+.nav-sub:hover .nav-sub-row > a .chev,
+.nav-sub:focus-within .nav-sub-row > a .chev { transform: rotate(180deg); }
+
+.nav-sub-toggle {
+  display: none; /* desktop opens on hover/focus; the drawer shows the button */
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 16.5rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 34, 61, 0.10), 0 2px 8px rgba(20, 34, 61, 0.06);
+  opacity: 0;
+  transform: translateY(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.3s var(--ease-out),
+              visibility 0.3s;
+  z-index: 20;
+}
+/* invisible bridge: hover survives the walk from link to panel */
+.submenu::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 0;
+  right: 0;
+  height: 0.6rem;
+}
+
+.submenu a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+  border-radius: 8px;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.submenu a:hover {
+  color: var(--ink);
+  background: rgba(20, 34, 61, 0.05);
+}
+.submenu a[aria-current="page"] { color: var(--navy-600); font-weight: 550; }
+
+.nav-sub:hover > .submenu,
+.nav-sub:focus-within > .submenu {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
 .header__cta { flex-shrink: 0; }
 
 /* Navbar CTA in the brand's blue (navy-600, the bluest step of the logo
@@ -539,6 +616,59 @@ strong { font-weight: 600; }
     justify-content: center;
     border-bottom: 0;
   }
+
+  /* Dropdowns become accordions in the drawer. */
+  .nav-sub-row {
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-sub-row > a { flex: 1; border-bottom: 0; }
+  .nav-sub-row > a .chev { display: none; }
+
+  .nav-sub-toggle {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+  .nav-sub-toggle .chev {
+    width: 0.85rem;
+    height: auto;
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-sub.is-open .nav-sub-toggle .chev { transform: rotate(180deg); }
+
+  .submenu {
+    position: static;
+    display: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0.4rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .submenu::before { display: none; }
+  .nav-sub.is-open .submenu { display: block; }
+  .submenu a {
+    padding: 0.75rem 0 0.75rem 1.1rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+  }
+  .submenu a:hover { background: none; }
+  .submenu a:last-child { border-bottom: 0; }
 }
 
 /* ---------- 7. Hero ------------------------------------------------------ */

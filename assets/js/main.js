@@ -19,8 +19,18 @@
       document.body.style.overflow = !open ? "hidden" : "";
     });
 
-    // Close when a destination is chosen, or on Escape.
+    // Drawer submenu accordions: the .nav-sub-toggle button expands one
+    // group at a time (desktop opens on hover/focus-within, no JS here).
+    // Tapping a destination closes the drawer, or Escape does.
     nav.addEventListener("click", function (e) {
+      var t = e.target.closest(".nav-sub-toggle");
+      if (t) {
+        var open = t.getAttribute("aria-expanded") === "true";
+        t.setAttribute("aria-expanded", String(!open));
+        var sub = t.closest(".nav-sub");
+        if (sub) sub.classList.toggle("is-open", !open);
+        return;
+      }
       if (e.target.closest("a")) closeNav();
     });
 
@@ -41,6 +51,12 @@
     toggle.setAttribute("aria-expanded", "false");
     nav.classList.remove("is-open");
     document.body.style.overflow = "";
+    nav.querySelectorAll(".nav-sub.is-open").forEach(function (sub) {
+      sub.classList.remove("is-open");
+    });
+    nav.querySelectorAll(".nav-sub-toggle[aria-expanded]").forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
+    });
   }
 
   /* ---- Header hairline appears once the page has moved ------------------ */
